@@ -1,5 +1,27 @@
 
-/* ===== Panel privado del equipo: solo si quien abre la página es editor/propietario ===== */
+/* ===== Panel privado del equipo: se abre con clave (o si quien abre la página es editor/propietario) ===== */
+/* ===== Clave del panel (solo guarda la huella cifrada, nunca la clave) ===== */
+const CLAVE={sal:"qk-kallpa-2026",it:150000,huella:"592ff3365e59b016fd82f32014c1e73e9b4ec385dbb635bdc1c3068dacb66a42"};
+async function derivar(p){const k=await crypto.subtle.importKey("raw",new TextEncoder().encode(p),"PBKDF2",false,["deriveBits"]);const b=await crypto.subtle.deriveBits({name:"PBKDF2",salt:new TextEncoder().encode(CLAVE.sal),iterations:CLAVE.it,hash:"SHA-256"},k,256);return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
+function claveModal(ok){
+  if(document.getElementById("qkClave"))return;
+  const d=document.createElement("div");d.id="qkClave";
+  d.style.cssText="position:fixed;inset:0;z-index:99;display:grid;place-items:center;background:rgba(6,19,15,.82);padding:16px";
+  d.innerHTML='<form style="background:var(--surface);color:var(--fg);border-radius:16px;padding:24px;max-width:360px;width:100%;box-shadow:0 20px 60px #0008" autocomplete="off"><h3 style="font-family:var(--head);font-size:22px;margin:0 0 6px">Zona del equipo</h3><p style="margin:0 0 14px;color:var(--muted);font-size:15px">Escribe la clave para administrar la página.</p><label style="display:block;font-size:14px;margin-bottom:6px" for="qkPw">Clave</label><input id="qkPw" type="password" autocomplete="current-password" style="width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font-size:16px;background:var(--bg);color:var(--fg);box-sizing:border-box"><p id="qkMsg" role="alert" style="min-height:20px;margin:8px 0;color:#b3261e;font-size:14px"></p><div style="display:flex;gap:8px;justify-content:flex-end"><button type="button" id="qkNo" class="btn ghost sm" style="color:var(--fg)">Cancelar</button><button type="submit" class="btn sm">Entrar</button></div></form>';
+  document.body.appendChild(d);
+  const pw=d.querySelector("#qkPw"),msg=d.querySelector("#qkMsg");pw.focus();
+  const cerrar=()=>{d.remove();if(location.hash==="#panel")history.replaceState(null,"",location.pathname+location.search)};
+  d.querySelector("#qkNo").onclick=cerrar;
+  d.addEventListener("keydown",e=>{if(e.key==="Escape")cerrar()});
+  d.querySelector("form").onsubmit=async e=>{e.preventDefault();
+    let t={n:0,hasta:0};try{t=JSON.parse(localStorage.getItem("qk_try")||"{}")}catch(x){}
+    if(t.hasta&&Date.now()<t.hasta){msg.textContent="Demasiados intentos. Espera unos minutos.";return}
+    try{
+      if(await derivar(pw.value)===CLAVE.huella){try{localStorage.removeItem("qk_try")}catch(x){}ok();return}
+    }catch(x){msg.textContent="Este navegador no permite verificar la clave aquí.";return}
+    t.n=(t.n||0)+1;if(t.n>=5){t={n:0,hasta:Date.now()+5*60000};msg.textContent="Demasiados intentos. Espera 5 minutos."}else msg.textContent="Clave incorrecta.";
+    try{localStorage.setItem("qk_try",JSON.stringify(t))}catch(x){}pw.value=""};
+}
 function LocalDb(){
   const K="qk_db_",subs={};
   const read=n=>{try{return JSON.parse(localStorage.getItem(K+n)||"{}")}catch(e){return{}}};
@@ -22,10 +44,17 @@ function LocalDb(){
   if(dbAny)dbAny.collection("site").onSnapshot(aplicar,()=>{});
   let db=esOwner?dbAny:null;
   const enLinea=!!db;
+  const okSes=()=>{try{return sessionStorage.getItem("qk_ok")==="1"}catch(e){return false}};
+  const permitido=esOwner||okSes();
+  $("fab").hidden=false;
+  const pedir=()=>claveModal(()=>{try{sessionStorage.setItem("qk_ok","1")}catch(e){}location.hash="#panel";location.reload()});
+  [$("fab"),$("lnkEquipo")].forEach(a=>a&&a.addEventListener("click",e=>{if(!permitido){e.preventDefault();pedir()}}));
+  if(!permitido){if(location.hash==="#panel")pedir();window.addEventListener("hashchange",()=>{if(location.hash==="#panel")pedir()});return}
   if(!esOwner&&location.hash!=="#panel"){window.addEventListener("hashchange",()=>{if(location.hash==="#panel")location.reload()});return}
   if(!db){db=LocalDb();db.collection("site").onSnapshot(aplicar)}
   const assets=(enLinea&&window.claude?.use)?await window.claude.use("assets"):null;
   $("panel").hidden=false;$("navPanel").hidden=false;$("fab").hidden=false;
+  $("pSalir").onclick=()=>{try{sessionStorage.removeItem("qk_ok")}catch(e){}history.replaceState(null,"",location.pathname+location.search);location.reload()};
   if(!enLinea)$("pLocal").hidden=false;
 
   const ESTADOS=["Nuevo","Interesado","Cotizado","Reservado","Pagado","Viajó","Perdido"];
