@@ -1,0 +1,8 @@
+Páramos Quimbana-Kallpa - sitio web estático (HTML/CSS/JS), sin servidores externos.
+
+Para verlo: abra index.html en el navegador, o suba toda esta carpeta a cualquier hosting estático (Netlify, GitHub Pages, hosting con cPanel).
+Panel del equipo: agregue #panel a la dirección (ej. https://su-sitio/#panel). Los datos del panel se guardan solo en el navegador de quien lo usa: use la pestaña Respaldo para copiar el CSV/JSON.
+Editar contenido fijo (fechas, fotos, preguntas, aviso, enlace de pago): bloque CONFIG al inicio de js/sitio.js.
+Fotos nuevas: copie el archivo a img/ y agréguelo en CONFIG.galeria.
+El QR usa la dirección en la que esté publicado el sitio (o CONFIG.siteUrl si la escribe).
+Las reservas y preguntas se envían por WhatsApp al 0962733694.

@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Páramos Quimbana-Kallpa</title>
+<link rel="icon" href="img/fav.png" type="image/png">
+<link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#inicio"><img src="img/logo.jpg" alt="Sombrero con orejas de oso, logo del proyecto" width="38" height="38">Quimbana-Kallpa</a>
+  <nav aria-label="Secciones">
+    <a href="#experiencias">Experiencias</a><a href="#salidas">Salidas</a><a href="#reservar">Reservar</a><a href="#pago">Pago</a><a href="#galeria">Galería</a><a href="#clima">Clima</a><a href="#preguntas">Preguntas</a><a href="#comentarios">Comentarios</a><a id="navPanel" href="#panel" hidden>Panel</a>
+  </nav>
+  <a class="btn sm" id="waTop" href="#" style="margin-left:auto">WhatsApp</a>
+</div></header>
+
+<div class="aviso" id="aviso" role="status" hidden></div>
+<main id="inicio">
+<div class="hero"><div class="wm" aria-hidden="true"></div><div class="wrap">
+  <div class="grid">
+    <div>
+      <span class="badge">Ecoturismo constructivo · Píllaro, Tungurahua</span>
+      <h1>Donde nace el agua, <em>comienza tu historia</em></h1>
+      <p>Caminatas y acampadas en un páramo conservado, en el sector Curiquingue, a la entrada de los Llanganates. Sales desde Quito, Ambato o Píllaro, con guías de la zona.</p>
+      <div class="cta"><a class="btn" href="#reservar">Reservar mi salida</a><a class="btn ghost" href="#experiencias">Ver experiencias</a></div>
+      <p class="note" style="color:#e8b84a;margin-top:18px" id="countdown"></p>
+    </div>
+  </div>
+  <div class="facts">
+    <div><b>3.600–4.200 m</b><span>altitud del recorrido</span></div>
+    <div><b>2 lagunas</b><span>Aluleo y Angascocha</span></div>
+    <div><b>3 salidas</b><span>Quito · Ambato · Píllaro</span></div>
+    <div><b>Desde 1971</b><span>páramo cuidado por una familia</span></div>
+  </div>
+</div></div>
+
+<section id="experiencias"><div class="wrap">
+  <p class="eyebrow">Experiencias</p><h2>Elige cómo vivir el páramo</h2>
+  <p class="lead">Grupos con cupo limitado, senderos fijos y cero basura. Cada salida se confirma por WhatsApp según el clima.</p>
+  <div class="cards">
+    <article class="card"><img src="img/laguna-cojines.jpg" alt="Laguna de páramo con vegetación de almohadillas" loading="lazy" style="object-position:center 75%"><div class="b"><span class="tag">Full Day</span><h3>Trekking a las lagunas</h3><p>Un día de caminata hasta las lagunas Aluleo y Angascocha, con guías de la zona, almuerzo de altura e hidratación. Desayuno opcional en el camino.</p><a class="btn sm" href="#reservar" data-pick="fd" style="align-self:flex-start;margin-top:auto">Reservar Full Day</a></div></article>
+    <article class="card"><img src="img/laguna-alta.jpg" alt="Laguna entre neblina vista desde lo alto" loading="lazy"><div class="b"><span class="tag">Full Camping</span><h3>Noche entre las nubes</h3><p>Acampada en Aluleo con carpas para 2, 3, 4 y 6 personas, transporte desde Quito, sector de acampada, guía y paseo a caballo previa reserva.</p><a class="btn sm" href="#reservar" data-pick="fc" style="align-self:flex-start;margin-top:auto">Consultar Full Camping</a></div></article>
+    <article class="card"><img src="img/mojon-caballos.jpg" alt="Mojón de piedra y caballos con equipo de arriería" loading="lazy"><div class="b"><span class="tag">Cultura</span><h3>Arriería vivencial</h3><p>Aprende a ensillar, conoce el equipo tradicional y recorre caminos de herradura con guías locales. Una inmersión en la arriería pillareña.</p><a class="btn sm" href="#reservar" data-pick="ar" style="align-self:flex-start;margin-top:auto">Consultar arriería</a></div></article>
+  </div>
+</div></section>
+
+<section id="salidas" class="band"><div class="wrap">
+  <p class="eyebrow">Tres puntos de salida</p><h2>Sales desde donde estés</h2>
+  <p class="lead">Precios por persona del Full Day. El Full Camping sale solo desde Quito.</p>
+  <div class="dep">
+    <article><h3>Quito</h3><div class="t">Salida 06:00</div><div class="p">$65<small>por persona</small></div><ul><li>Transporte de ida y vuelta Quito – Curiquingue</li><li>Full Camping: salida 09:30, Parque La Carolina</li></ul></article>
+    <article><h3>Ambato</h3><div class="t">Salida 06:30</div><div class="p">$45<small>por persona</small></div><ul><li>Encuentro en Ambato, punto exacto por WhatsApp</li></ul></article>
+    <article><h3>Píllaro</h3><div class="t">Salida 07:30</div><div class="p">$25<small>por persona</small></div><ul><li>Encuentro en Píllaro, la ruta más corta al páramo</li></ul></article>
+  </div>
+  <p class="note" style="color:#c9d3c8;margin-top:20px">El Full Day incluye guías de la zona, acceso a la propiedad, almuerzo e hidratación. El desayuno es una parada opcional que paga cada participante.</p>
+  <div style="margin-top:36px"><h3 style="font-size:20px;margin-bottom:12px">Próximas fechas</h3><div id="fechas"></div></div>
+</div></section>
+
+<section id="reservar"><div class="wrap">
+  <p class="eyebrow">Reservas</p><h2>Arma tu reserva en un minuto</h2>
+  <p class="lead">Calculas el valor, generas tu código y lo envías por WhatsApp. Un asesor confirma fecha y cupo antes de que pagues.</p>
+  <div class="split">
+    <form class="panel" id="fReserva" autocomplete="on">
+      <label>Experiencia<select id="rProd"></select></label>
+      <div class="row2">
+        <label>Salida desde<select id="rOri"></select></label>
+        <label>Fecha deseada<input type="date" id="rFecha"></label>
+      </div>
+      <div class="row2">
+        <label>Personas<input type="number" id="rPax" min="1" max="30" value="2"></label>
+        <label>Tu WhatsApp<input type="tel" id="rTel" placeholder="09xxxxxxxx" autocomplete="tel"></label>
+      </div>
+      <label>Tu nombre<input id="rNom" autocomplete="name" required></label>
+      <label>Notas (alergias, niños, adultos mayores, equipo)<textarea id="rNot" rows="2"></textarea></label>
+      <div class="total"><span>Total estimado</span><b id="rTot">$0</b></div>
+      <p class="note" id="rNota"></p>
+      <button class="btn" type="submit">Enviar reserva por WhatsApp</button>
+    </form>
+    <div class="panel" id="pago">
+      <p class="eyebrow">Punto de pago</p>
+      <h3 style="font-size:22px;margin-bottom:14px">Cómo asegurar tu cupo</h3>
+      <ol class="steps">
+        <li><div><b>Envía tu reserva</b><p>Con el formulario. Recibes un código como <span class="code">QK-261228-7F3A</span>.</p></div></li>
+        <li><div><b>Confirma con el asesor</b><p>Te responde por WhatsApp con fecha, cupo y el valor del abono.</p></div></li>
+        <li><div><b>Paga el abono</b><p id="pagoMetodos">Los datos de transferencia o depósito te los envía el asesor por el mismo chat, nunca por otro medio.</p><p id="pagoLinkBox" hidden><a class="btn sm" id="pagoLink" href="#" target="_blank" rel="noopener" style="margin-top:8px">Pagar en línea</a></p></div></li>
+        <li><div><b>Envía tu comprobante</b><p>Con tu código para que te confirmemos la reserva.</p>
+          <label style="margin:10px 0 8px">Código de reserva<input id="pCod" placeholder="QK-…"></label>
+          <button class="btn sm" id="bComp" type="button">Enviar comprobante por WhatsApp</button></div></li>
+      </ol>
+      <p class="note" style="margin-top:16px">Paga solo después de que el asesor confirme. Guarda tu comprobante hasta el día de la salida.</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="galeria" class="band"><div class="wrap">
+  <p class="eyebrow">Galería</p><h2>El páramo, tal como es</h2>
+  <p class="lead">Fotografías reales del páramo y su entorno, sin filtros. Toca una para verla grande.</p>
+  <div class="gal" id="gal"></div>
+  <h3 style="font-size:22px;margin:44px 0 16px">Videos del páramo</h3>
+  <div class="vids" id="vidsReal"></div>
+  <h3 style="font-size:22px;margin:44px 0 6px">Animaciones del proyecto</h3>
+  <p class="lead" style="margin-bottom:20px">Animaciones del proyecto creadas con inteligencia artificial: muestran la idea y el espíritu de Quimbana-Kallpa, no son grabaciones del lugar.</p>
+  <div class="vids" id="vids"></div>
+</div></section>
+
+<section id="clima"><div class="wrap">
+  <p class="eyebrow">Clima y seguridad</p><h2>Qué esperar entre el 28 de diciembre y el 10 de enero</h2>
+  <h3 style="font-size:20px;margin:0 0 6px">Pronóstico del sector</h3>
+  <p class="note" id="pronNota"></p>
+  <div class="pron" id="pron"></div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:30px">
+    <a class="btn sm" id="lnkViv" href="https://www.windy.com/-1.150/-78.400?-1.150,-78.400,10" target="_blank" rel="noopener">Ver pronóstico en vivo</a>
+    <a class="btn sm ghost" style="color:var(--fg)" href="https://www.google.com/search?q=clima+P%C3%ADllaro+Tungurahua" target="_blank" rel="noopener">Clima de Píllaro</a>
+    <button class="btn sm ghost" style="color:var(--fg)" type="button" id="bClima">Actualizar ahora</button>
+  </div>
+  <h3 style="font-size:20px;margin:0 0 6px">Condiciones típicas del 28 de diciembre al 10 de enero</h3>
+  <p class="lead" style="margin-bottom:16px">Son estimaciones del páramo de Píllaro, no un pronóstico. Confirmamos el clima real 48 y 24 horas antes de cada salida.</p>
+  <div class="tablewrap"><table>
+    <tr><th>Fechas</th><th>Mañana</th><th>Tarde</th><th>Temperatura</th><th>Lluvia</th></tr>
+    <tr><td>28 a 31 dic</td><td>Neblina o claros</td><td>Nublado, llovizna posible</td><td>3–5 °C a 11–13 °C</td><td>Media</td></tr>
+    <tr><td>1 a 5 ene</td><td>Nublado con claros</td><td>Chubascos ligeros posibles</td><td>3–5 °C a 10–13 °C</td><td>Media</td></tr>
+    <tr><td>6 a 10 ene</td><td>Más despejado temprano</td><td>Nubosidad y viento</td><td>2–5 °C a 11–14 °C</td><td>Media a baja</td></tr>
+  </table></div>
+  <div class="cards" style="margin-top:28px">
+    <div class="panel"><h3 style="font-size:18px;margin-bottom:8px">Lleva</h3><p class="note" style="font-size:15px;margin:0">Impermeable de verdad, capas térmicas sin algodón, gorro y guantes, botas con buen agarre, protector solar, gafas, agua y una muda seca. Para acampar: bolsa de dormir con confort cercano a 0 °C.</p></div>
+    <div class="panel"><h3 style="font-size:18px;margin-bottom:8px">Cuidamos tu seguridad</h3><p class="note" style="font-size:15px;margin:0">Salimos temprano para estar de regreso antes de la tarde. Si el clima no es seguro, cambiamos la ruta, adelantamos el regreso o reprogramamos. La decisión la toma el guía principal.</p></div>
+  </div>
+</div></section>
+
+<section id="preguntas" class="band"><div class="wrap">
+  <div class="split" style="grid-template-columns:1fr 1fr">
+    <div>
+      <p class="eyebrow">Preguntas frecuentes</p><h2>Antes de reservar</h2>
+      <div id="faq"></div>
+    </div>
+    <form class="panel" id="fPregunta" style="color:var(--fg)">
+      <h3 style="font-size:20px;margin-bottom:6px">¿Otra pregunta?</h3>
+      <p class="note" style="margin-bottom:14px">Te respondemos por WhatsApp.</p>
+      <label>Tu nombre<input id="qNom"></label>
+      <label>Tu pregunta<textarea id="qTxt" rows="3" required></textarea></label>
+      <button class="btn" type="submit">Preguntar por WhatsApp</button>
+    </form>
+  </div>
+</div></section>
+
+<section id="comentarios"><div class="wrap">
+  <p class="eyebrow">Comentarios</p><h2>Lo que cuentan quienes ya fueron</h2>
+  <div id="coms"></div>
+  <form class="panel" id="fComentario" style="max-width:620px;margin-top:24px">
+    <h3 style="font-size:20px;margin-bottom:14px">Cuéntanos tu experiencia</h3>
+    <div class="row2"><label>Tu nombre<input id="cNom"></label><label>Salida que hiciste<select id="cSal"><option>Quito</option><option>Ambato</option><option>Píllaro</option></select></label></div>
+    <label>Tu comentario<textarea id="cTxt" rows="3" required></textarea></label>
+    <button class="btn" type="submit">Enviar comentario</button>
+    <p class="note" style="margin-top:10px">Lo recibimos por WhatsApp y, con tu permiso, lo publicamos aquí.</p>
+  </form>
+</div></section>
+
+<section id="qr" class="band"><div class="wrap">
+  <p class="eyebrow">Código QR</p><h2>Escanea y mira todas las opciones</h2>
+  <p class="lead">Pega el QR en afiches, historias y mensajes. Un solo escaneo lleva a las experiencias, los precios de las salidas y la reserva.</p>
+  <div class="qrs">
+    <div class="qrc"><div id="qrOpc"></div><h3>Ver las opciones</h3><p id="qrUrl" style="word-break:break-all"></p><div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button class="btn sm" type="button" id="qrCopiar">Copiar enlace</button><button class="btn sm ghost" type="button" id="qrBajar1">Descargar QR</button></div></div>
+    <div class="qrc"><div id="qrWa"></div><h3>Escríbenos por WhatsApp</h3><p>0962733694 · abre el chat con un mensaje listo.</p><div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button class="btn sm ghost" type="button" id="qrBajar2">Descargar QR</button></div></div>
+  </div>
+  <p class="note" style="color:#c9d3c8;margin-top:16px">Si el botón de descarga no responde en tu celular, toma una captura de pantalla del QR.</p>
+</div></section>
+
+<section id="panel" hidden><div class="wrap">
+  <p class="eyebrow">Solo equipo</p><h2>Panel de contactos y promoción</h2>
+  <p class="lead">Aquí armas el directorio de clientes, sigues cada reserva y publicas con horarios.</p>
+  <p class="note" id="pLocal" hidden>Esta página funciona sin servidor: lo que guardes aquí queda solo en este navegador y en este equipo. Usa “Respaldo” en Resumen para copiar tus datos.</p>
+  <div class="tabs" role="tablist" id="ptabs"></div>
+  <div id="pBody"><p class="note" id="pEstado">Conectando…</p></div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <div><b style="font-family:var(--head);color:var(--deep-fg)">Páramos Quimbana-Kallpa</b><br>Sector Curiquingue · Marcos Espinel · Píllaro, Tungurahua<br>#PuertaALosLlanganates #QuimbanaKallpa #PillaroMistico</div>
+  <div style="text-align:right">WhatsApp <b style="color:var(--deep-fg)">0962733694</b><br><a href="#inicio">Volver arriba</a> · <a href="#panel" id="lnkEquipo">Equipo</a></div>
+</div></footer>
+
+<a class="btn fab" id="fab" href="#panel" hidden>Administrar</a>
+
+<dialog id="lb"><form method="dialog"><button class="btn sm">Cerrar</button></form><img id="lbImg" alt=""></dialog>
+
+<script src="js/qrcode.min.js"></script>
+<script src="js/sitio.js"></script>
+
+<script src="js/panel.js"></script>
+
+</body>
+</html>
