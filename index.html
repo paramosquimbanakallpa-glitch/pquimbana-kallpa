@@ -51,7 +51,7 @@
 
 <section id="video" class="band"><div class="wrap" style="text-align:center">
   <p class="eyebrow">Video</p><h2>Siempre puedes ir a conocer los páramos</h2>
-  <video controls playsinline preload="none" poster="img/poster_reel.jpg" style="width:min(360px,100%);aspect-ratio:9/16;margin:20px auto 0;border-radius:16px;background:#000"><source src="vid/reel.mp4?v=2" type="video/mp4"></video>
+  <video controls playsinline preload="none" poster="img/poster_reel.jpg" style="width:min(360px,100%);aspect-ratio:9/16;margin:20px auto 0;border-radius:16px;background:#000"><source src="vid/reel.mp4?v=2" type="video/mp4"></video><img src="img/poster_reel.jpg" alt="" hidden onerror="this.onerror=null;document.querySelector('#video video').poster='poster_reel.jpg'"><img alt="" hidden src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onload="fetch('vid/reel.mp4',{method:'HEAD'}).then(function(r){if(!r.ok){document.querySelector('#video video').src='reel.mp4'}}).catch(function(){})">
 </div></section>
 
 <section id="experiencias"><div class="wrap">
